@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>매장 통합 관리 대시보드 (사장님용)</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background: #f0f3f4; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { text-align: center; color: #2c3e50; }
+        .card { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .alert-box { background: #fff3cd; border-left: 5px solid #ffc107; padding: 15px; margin-bottom: 20px; border-radius: 4px; font-weight: bold; color: #856404; }
+        .btn { padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: bold; }
+        .btn-red { background-color: #e74c3c; }
+        .btn-green { background-color: #2ecc71; }
+        .btn-blue { background-color: #3498db; }
+        input { padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>📱 스마트 매장 관리자 어플 (사장님용)</h1>
+
+    <div class="alert-box">
+        📲 [실시간 사장님 푸시 알림]: <span th:text="${notification}">알림 내용</span>
+    </div>
+
+    <div class="card">
+        <h3>🔴 키오스크 메뉴 실시간 통제</h3>
+        <p>김치찌개 현재 상태: 
+            <b th:text="${isSoldOut} ? '🔴 품절 (주문 차단됨)' : '🟢 판매 중'" th:style="${isSoldOut} ? 'color:red;' : 'color:green;'">상태</b>
+        </p>
+        <form action="/manager/toggle-soldout" method="post">
+            <button type="submit" class="btn" th:classappend="${isSoldOut} ? 'btn-green' : 'btn-red'" 
+                    th:text="${isSoldOut} ? '판매 재개로 전환하기' : '즉시 품절 처리하기'">버튼</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>📦 식자재 잔여 재고</h3>
+        <p>국내산 돼지고기: <b style="font-size: 18px;" th:text="${porkStock}">300</b> g (안전 기준선: <span th:text="${safetyStock}">200</span>g)</p>
+    </div>
+
+    <div class="card">
+        <h3>📊 경영 가계부 및 순수익</h3>
+        <p>총 매출: <b style="color: blue;" th:text="${totalSales + '원'}">0원</b></p>
+        <p>총 지출: <b style="color: red;" th:text="${totalExpense + '원'}">0원</b></p>
+        <p>순수익: <b style="font-size: 20px;" th:style="${netIncome >= 0 ? 'color: green;' : 'color: red;'}" th:text="${netIncome + '원'}">0원</b></p>
+        
+        <hr style="margin: 15px 0; border:0; border-top:1px solid #eee;">
+        <form action="/manager/add-expense" method="post">
+            <input type="text" name="desc" placeholder="지출 항목 (예: 전기세)" required>
+            <input type="number" name="amount" placeholder="금액 입력" required>
+            <button type="submit" class="btn btn-blue">지출 반영하기</button>
+        </form>
+    </div>
+
+    <div style="text-align: center;">
+        <a href="/kiosk" target="_blank" style="color: #d35400; font-weight: bold; text-decoration: none;">🖥️ 고객용 키오스크 화면 열기 (새 창)</a>
+    </div>
+</div>
+</body>
+</html>

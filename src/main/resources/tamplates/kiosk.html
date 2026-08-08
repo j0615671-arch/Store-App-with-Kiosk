@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>스마트 키오스크 (고객용)</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; background: #fffaf0; padding: 20px; }
+        .container { max-width: 600px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { text-align: center; color: #d35400; }
+        .menu-card { border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .soldout { background: #e74c3c; color: white; padding: 5px 10px; border-radius: 4px; font-weight: bold; }
+        .btn { background: #e67e22; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🖥️ 무인 키오스크 (고객용)</h1>
+    <p style="text-align: center; color: #666;">원하시는 메뉴를 터치하여 주문하세요.</p>
+
+    <div class="menu-card">
+        <div>
+            <h3>묵은지 돼지 김치찌개</h3>
+            <p>설명: 국내산 묵은지와 생고기를 푹 끓여낸 얼큰한 대표 메뉴</p>
+            <p>칼로리: <b>650 kcal</b> | 가격: <b>9,000원</b></p>
+        </div>
+        <div>
+            <div th:if="${isSoldOut}" class="soldout">품절됨</div>
+            <form th:if="${!isSoldOut}" action="/kiosk/order" method="post">
+                <input type="hidden" name="menuName" value="묵은지 돼지 김치찌개">
+                <input type="hidden" name="price" value="9000">
+                <button type="submit" class="btn">장바구니 담기 & 주문</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="menu-card">
+        <div>
+            <h3>치즈 계란말이</h3>
+            <p>설명: 모짜렐라 치즈가 듬뿍 들어간 부드러운 수제 계란말이</p>
+            <p>칼로리: <b>450 kcal</b> | 가격: <b>8,000원</b></p>
+        </div>
+        <div>
+            <form action="/kiosk/order" method="post">
+                <input type="hidden" name="menuName" value="치즈 계란말이">
+                <input type="hidden" name="price" value="8000">
+                <button type="submit" class="btn">장바구니 담기 & 주문</button>
+            </form>
+        </div>
+    </div>
+
+    <div style="text-align: center; margin-top: 20px;">
+        <a href="/manager" target="_blank" style="color: #3498db; font-weight: bold; text-decoration: none;">👉 사장님 관리자 앱 열기 (새 창)</a>
+    </div>
+</div>
+</body>
+</html>
